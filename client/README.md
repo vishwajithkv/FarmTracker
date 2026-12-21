@@ -1,16 +1,56 @@
-# React + Vite
+# Farm Worker Payment Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Start the backend from the project root:
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The root `.env` must contain your MongoDB Atlas `MONGO_URI`. Wait for the server to start on port 5000.
 
-## React Compiler
+In a second terminal, start the frontend:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+cd client
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open the URL printed by Vite.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Farmer: `farmer` / `farmer123`.
+- Worker: their phone number / `worker123`.
+- A new phone number gets the registration form after the backend confirms no registration exists.
+
+All records now come from MongoDB through the API. There is no sample data. Refreshing returns you to login; log in again to see your saved records.
+
+Vite forwards `/api` requests to `http://127.0.0.1:5000`. If your backend uses another port or host, create `client/.env.local` with `VITE_API_URL=http://localhost:YOUR_PORT/api` and restart Vite. A separately hosted frontend must also set `VITE_API_URL` to its backend API address before building.
+
+## Manual checks
+
+1. Log in as a worker with a new phone. Register a name, trade, and positive rate.
+2. Log out and log in as the farmer. Select that worker and check the trade and rate fill automatically.
+3. Add quantity 10 on unused dates. Check the displayed total and save. Open Payments and check the saved record.
+4. Try another record overlapping those dates. The server error should appear without clearing the form or adding a record.
+5. Log in as the worker. Check pending and paid totals. Registration deletion is disabled while payments are pending.
+6. Log in as the farmer, pay the record, and check the pending total decreases. The row should show Paid and its payment date.
+7. Log in as the worker again. Check the payment and delete the cleared registration. Paid history remains in the farmer’s Payments tab.
+8. Refresh and log back in to confirm records persist.
+9. Stop the backend and log in. An error with Try again should appear instead of an empty dashboard or registration form. Restart the backend and retry.
+
+Checks from `client`:
+
+```sh
+npm run lint
+npm run build
+```
+
+Backend checks from the project root:
+
+```sh
+npm test
+npm run test:api
+```
+
+The API test suite uses a separate temporary database and removes it afterward. See `../server/README.md` for API request examples.
