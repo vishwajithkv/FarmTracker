@@ -1,7 +1,7 @@
 import app from "./app.js";
 import { connectDB } from "./configs/db.js";
-import Worker from "./modules/workerModel.js";
-import Work from "./modules/workModel.js";
+import Worker from "./models/workerModel.js";
+import Work from "./models/workModel.js";
 
 const PORT = process.env.PORT || 5000;
 

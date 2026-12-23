@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
-import Worker from "../modules/workerModel.js";
-import Work from "../modules/workModel.js";
+import Worker from "../models/workerModel.js";
+import Work from "../models/workModel.js";
 import { createError } from "../middleware/errorHandler.js";
 
 const trades = ["Planting", "Grafting", "Harvesting", "General work"];

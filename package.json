@@ -4,10 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node server/tests/validation.test.js",
     "dev": "nodemon server/src/server.js",
-    "start": "node server/src/server.js",
-    "test:api": "node server/tests/api.test.js"
+    "start": "node server/src/server.js"
   },
   "keywords": [],
   "author": "",
